@@ -1,3 +1,6 @@
 .DS_Store
 data-viz/
 __pycache__/
+
+# personal assignment work, kept out of the repo
+assignment2/my_plots/
