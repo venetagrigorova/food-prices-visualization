@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahel food prices and hunger</title>
+<style>
+  body { margin: 0; background: #f5f5f2; }
+  #app { max-width: 1400px; margin: 0 auto; padding: 20px 24px; }
+</style>
+<!-- D3 from the internet; the data and the dashboard code are files in this folder,
+     so the page also opens with a double-click (no web server needed). -->
+<script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+<script src="dashboard_data.js"></script>
+<script src="dashboard.js"></script>
+</head>
+<body>
+<div id="app"></div>
+<script>
+  const app = document.getElementById("app");
+  const state = DashboardState();
+  const draw = () => app.replaceChildren(makeDashboard(DASHBOARD_DATA, { width: app.clientWidth - 48, state }));
+  draw();
+  let resizeTimer;
+  window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(draw, 250); });
+</script>
+</body>
+</html>
